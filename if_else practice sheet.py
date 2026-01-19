@@ -1,4 +1,4 @@
-""" -------------------------------IF CONDITION--------------------------------------------------
+ -------------------------------IF CONDITION--------------------------------------------------
 
 1. Write a Python program to check if a number is positive. 
 num = int(input("Enter the number :"))
@@ -744,14 +744,28 @@ else:
 
 55.  Validate strong password using multiple conditions.
 
+password = input("Enter password: ")
 
+upper = lower = digit = special = False
+special_chars = "!@#$%^&*()_+-=[]{}|;:',.<>?/"
 
+if len(password) >= 8:
+    for ch in password:
+        if ch.isupper():
+            upper = True
+        elif ch.islower():
+            lower = True
+        elif ch.isdigit():
+            digit = True
+        elif ch in special_chars:
+            special = True
 
-
-
-
-
-
+    if upper and lower and digit and special:
+        print("Strong Password")
+    else:
+        print("Weak Password")
+else:
+    print("Password must be at least 8 characters long")
 
 
 
@@ -853,7 +867,36 @@ else:
 
 
 
-60. Create a menu-driven program using if–elif–else."""
+60. Create a menu-driven program using if–elif–else.
+
+print("Menu")
+print("1. Addition")
+print("2. Subtraction")
+print("3. Multiplication")
+print("4. Division")
+
+choice = int(input("Enter your choice (1-4): "))
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+if choice == 1:
+    print("Addition =", a + b)
+
+elif choice == 2:
+    print("Subtraction =", a - b)
+
+elif choice == 3:
+    print("Multiplication =", a * b)
+
+elif choice == 4:
+    if b != 0:
+        print("Division =", a / b)
+    else:
+        print("Cannot divide by zero")
+
+else:
+    print("Invalid choice")
 
 
 
